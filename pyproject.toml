@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "structured-planning-agent"
+version = "1.1.0"
+description = "结构化独立规划引擎：符号系统主导 + LLM 语义补充的生产级规划 Agent（LLM 全局重构 + 向量记忆 + 多 Agent 协作）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Marvis" }]
+keywords = ["agent", "planning", "state-machine", "llm", "orchestration"]
+dependencies = [
+    "pydantic>=2.5,<3",
+    "pydantic-settings>=2.1",
+    "httpx>=0.26",
+]
+
+[project.optional-dependencies]
+# 生产环境若使用 OpenAI 官方 SDK 而非 HTTP 兼容层，可安装：
+# openai = ["openai>=1.30"]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+]
+
+[project.scripts]
+spa = "structured_planning_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["structured_planning_agent"]
